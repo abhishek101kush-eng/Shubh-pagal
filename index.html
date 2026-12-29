@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Digital Clock</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d16;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock {
+    text-align: center;
+    padding: 35px 20px;
+    width: 90%;
+    max-width: 500px;
+    background: #101b2b;
+    border: 1px solid #00ff99;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #00ff9950;
+}
+
+h1 {
+    color: #00ff99;
+    font-size: 25px;
+    margin-bottom: 35px;
+}
+
+#time {
+    font-size: clamp(40px, 12vw, 65px);
+    font-weight: bold;
+    color: #00ff99;
+    text-shadow: 0 0 20px #00ff99;
+}
+
+#date {
+    color: #aab8c8;
+    margin-top: 20px;
+    font-size: 17px;
+}
+
+.tag {
+    margin-top: 35px;
+    color: #00ff99;
+    letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock">
+    <h1>NEON DIGITAL CLOCK</h1>
+
+    <div id="time">00:00:00</div>
+
+    <div id="date">Loading...</div>
+
+    <div class="tag">LIVE SYSTEM CLOCK</div>
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("time").textContent =
+        now.toLocaleTimeString("en-IN");
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
+
